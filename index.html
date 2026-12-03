@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>EWCPD Final — Data Real Sulawesi Tenggara</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>Early Warning Consumer Protection Dashboard</h1>
+    <p>Data pengaduan masyarakat — Provinsi Sulawesi Tenggara</p>
+  </div>
+  <div class="top-actions">
+    <span class="badge">DATA REAL • 2024–2026</span>
+    <button id="resetBtn">↻ Reset Filter</button>
+  </div>
+</header>
+
+<nav class="nav">
+  <button class="nav-btn active" data-page="executive">Executive Dashboard</button>
+  <button class="nav-btn" data-page="analytics">Complaint Analytics</button>
+  <button class="nav-btn" data-page="ews">Early Warning</button>
+  <button class="nav-btn" data-page="geo">Geographic Risk</button>
+  <button class="nav-btn" data-page="education">Education Priority</button>
+  <button class="nav-btn" data-page="decision">Decision Support</button>
+  <button class="nav-btn" data-page="method">Metodologi EWS</button>
+</nav>
+
+<section class="filters">
+  <label>Tahun<select id="yearFilter"><option value="all">Semua Tahun</option></select></label>
+  <label>Sumber<select id="sourceFilter"><option value="all">Semua Sumber</option><option value="APPK">APPK</option><option value="Walk-in">Walk-in</option></select></label>
+  <label>Wilayah<select id="regionFilter"><option value="all">Semua Wilayah</option></select></label>
+  <label>Permasalahan<select id="issueFilter"><option value="all">Semua Permasalahan</option></select></label>
+</section>
+
+<main>
+  <section id="executive" class="page active">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">TUJUAN UTAMA</div>
+        <h2>Mengubah data pengaduan menjadi sinyal risiko yang dapat ditindaklanjuti</h2>
+        <p>EWCPD menghubungkan Complaint Analytics → Risk Signal → Early Warning → Prioritas Edukasi → Decision Support.</p>
+      </div>
+      <div class="hero-flow"><span>DATA</span><b>→</b><span>ANALISIS</span><b>→</b><span>EWS</span><b>→</b><span>TINDAKAN</span></div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="focus-card">
+      <div class="focus-card-icon" aria-hidden="true">↗</div>
+      <div class="focus-card-content">
+        <div class="card-head"><h3>Fokus Tindak Lanjut</h3><span class="pill good">BERBASIS DATA</span></div>
+        <p>Mulai dari wilayah dengan sinyal risiko tertinggi, lalu validasi isu dominan sebelum menentukan edukasi atau koordinasi lanjutan.</p>
+        <div class="focus-steps"><span><b>01</b>Identifikasi sinyal</span><span><b>02</b>Validasi konteks</span><span><b>03</b>Tentukan tindakan</span></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card"><div class="card-head"><h3>Tren Pengaduan Bulanan</h3><span class="muted">APPK + Walk-in sesuai filter</span></div><div id="trendChart" class="chart"></div></div>
+      <div class="card"><div class="card-head"><h3>Early Warning Snapshot</h3><span class="muted">Wilayah APPK</span></div><div id="ewsSnapshot"></div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card"><div class="card-head"><h3>Top Wilayah Berdasarkan Volume APPK</h3><span class="muted">Sesuai filter</span></div><div id="regionBars"></div></div>
+      <div class="card"><div class="card-head"><h3>Top Permasalahan</h3><span class="muted">APPK + Walk-in</span></div><div id="issueBars"></div></div>
+    </div>
+    <div class="card data-quality"><div class="card-head"><h3>Kualitas & Cakupan Data</h3><span class="pill good">SIAP UNTUK ANALISIS</span></div><div id="quality"></div></div>
+  </section>
+
+  <section id="analytics" class="page">
+    <div class="section-title"><h2>Complaint Analytics</h2><p>Melihat pola pengaduan sebelum masuk ke EWS.</p></div>
+    <div class="grid-2">
+      <div class="card"><div class="card-head"><h3>Distribusi Tahunan</h3><span class="muted">APPK, Walk-in, dan Total</span></div><div id="yearBars" class="year-chart"></div></div>
+      <div class="card"><h3>Masalah Dominan</h3><div id="issueTable"></div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card"><h3>PUJK yang Paling Banyak Terkait APPK</h3><div id="pujkTable"></div></div>
+      <div class="card"><h3>Interpretasi untuk Pelindungan Konsumen</h3><div class="insight" id="analyticsInsight"></div></div>
+    </div>
+  </section>
+
+  <section id="ews" class="page">
+    <div class="section-title"><h2>Early Warning</h2><p>Current Risk + Confirmation. Outlook hanya informasi pendukung dan tidak menentukan level risiko.</p></div>
+    <div class="callout"><b>Fokus EWS:</b> mendeteksi wilayah yang memiliki kombinasi volume, pertumbuhan, keberulangan, dan arah tren yang perlu diperhatikan. <b>Statistical Outlook</b> menunjukkan arah statistik beberapa periode ke depan, bukan kepastian kejadian.</div>
+    <div id="ewsSourceNote" class="callout hidden"></div>
+    <div class="grid-2">
+      <div class="card"><h3>Risk Score Wilayah</h3><div id="riskBars"></div></div>
+      <div class="card"><h3>Forecast Outlook 3 Periode</h3><div id="forecastTable"></div></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Daftar EWS</h3><span class="muted">Klik baris untuk melihat “Mengapa wilayah ini HIGH/WATCH?”</span></div>
+      <div class="table-wrap"><table><thead><tr><th>#</th><th>Wilayah</th><th>Risk</th><th>Level</th><th>Confirmation</th><th>Isu Dominan</th><th>Outlook</th></tr></thead><tbody id="ewsTable"></tbody></table></div>
+    </div>
+  </section>
+
+  <section id="geo" class="page">
+    <div class="section-title"><h2>Geographic Risk</h2><p>Peta Provinsi Sulawesi Tenggara dan ringkasan risiko wilayah berbasis APPK.</p></div>
+    <div class="callout"><b>Catatan metodologis:</b> pemetaan utama menggunakan APPK karena APPK memiliki Kota/Kabupaten Domisili Konsumen. Walk-in tetap digunakan untuk analitik volume/isu, tetapi tidak dipaksakan menjadi data geografis.</div>
+    <div class="geo-layout">
+      <div class="card map-card">
+        <div class="card-head"><h3>Peta Sulawesi Tenggara</h3><span class="muted">Klik kartu wilayah di bawah untuk detail</span></div>
+        <div class="map-stage"><div id="sultraMap" class="sultra-map-wrap" aria-label="Peta interaktif Sulawesi Tenggara"></div><div id="mapTooltip" class="map-tooltip hidden"></div></div>
+        <div class="map-legend"><span><i class="dot high"></i> HIGH</span><span><i class="dot watch"></i> WATCH</span><span><i class="dot low"></i> LOW</span><span><i class="dot nodata"></i> Belum ada data APPK</span></div>
+        <p class="muted map-note">Setiap wilayah pada peta diberi warna berdasarkan level EWS: merah = HIGH, oranye = WATCH, biru = LOW, abu-abu = belum ada data APPK. Arahkan kursor atau klik wilayah untuk melihat ringkasan pengaduan dan dasar risikonya.</p><div id="mapSelected" class="map-selected"><div class="map-selected-empty">Pilih salah satu wilayah pada peta untuk melihat presentasi singkat wilayah.</div></div>
+      </div>
+      <div class="card"><h3>Ringkasan Wilayah</h3><div id="geoSummary"></div></div>
+    </div>
+    <div class="card"><div class="card-head"><h3>Presentasi Masing-masing Wilayah</h3><span class="muted">Klik wilayah untuk membuka detail</span></div><div id="geoCards" class="region-card-grid"></div></div>
+    <div class="card"><h3>Rekap Volume APPK</h3><div class="table-wrap"><table><thead><tr><th>Rank</th><th>Wilayah</th><th>2024</th><th>2025</th><th>2026*</th><th>Total</th><th>Share</th><th>Risk</th></tr></thead><tbody id="geoTable"></tbody></table></div><p class="muted footnote">* 2026 dalam dataset APPK sampai 28 Juli 2026.</p></div>
+  </section>
+
+  <section id="education" class="page">
+    <div class="section-title"><h2>Education Priority</h2><p>Prioritas edukasi diturunkan dari kombinasi risiko wilayah dan isu dominan.</p></div>
+    <div class="grid-2">
+      <div class="card"><h3>Prioritas Edukasi</h3><p class="muted">Klik wilayah untuk melihat alasan mengapa tema edukasi tersebut diprioritaskan.</p><div id="educationCards"></div></div>
+      <div class="card"><h3>Logika Penetapan Tema</h3><div class="logic"><div><b>1</b><span>Identifikasi wilayah dengan sinyal risiko tinggi.</span></div><div><b>2</b><span>Ambil masalah paling dominan pada periode risiko.</span></div><div><b>3</b><span>Terjemahkan masalah menjadi tema edukasi yang mudah dipahami.</span></div><div><b>4</b><span>Tentukan prioritas berdasarkan urgensi dan sinyal risiko, bukan hanya jumlah.</span></div></div></div>
+    </div>
+  </section>
+
+  <section id="decision" class="page">
+    <div class="section-title"><h2>Decision Support</h2><p>Dashboard membantu menyusun prioritas tindak lanjut; keputusan akhir tetap memerlukan validasi manusia.</p></div>
+    <div class="decision-flow"><span>Risk Score</span><b>→</b><span>Isu Dominan</span><b>→</b><span>PUJK/Wilayah</span><b>→</b><span>Rekomendasi</span><b>→</b><span>Tindakan</span></div>
+    <div class="callout"><b>Fungsi Decision Support:</b> membantu pengguna menentukan apakah suatu sinyal perlu divalidasi, dimonitor, dijadikan prioritas edukasi, dikoordinasikan, atau menjadi bahan analisis/pengawasan lebih lanjut. Sistem <b>tidak mengambil keputusan otomatis</b>.</div>
+    <div id="decisionCards" class="decision-grid"></div>
+  </section>
+
+  <section id="method" class="page">
+    <div class="section-title"><h2>Metodologi EWS</h2><p>Penjelasan lengkap dengan bahasa sederhana agar Risk Score transparan dan dapat dipertanggungjawabkan.</p></div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>1. Tujuan Model</h3>
+        <p>EWCPD mengubah data pengaduan menjadi <b>sinyal risiko</b>. Sinyal digunakan untuk menentukan wilayah yang perlu diperhatikan lebih lanjut, bukan untuk menyatakan bahwa telah terjadi pelanggaran atau kerugian.</p>
+        <div class="flow-box"><span>Data pengaduan</span><b>→</b><span>Analisis</span><b>→</b><span>Risk Score</span><b>→</b><span>EWS</span><b>→</b><span>Tindakan</span></div>
+      </div>
+      <div class="card">
+        <h3>2. Sumber & Cakupan Data</h3>
+        <div class="source-box"><b>APPK</b><span>762 tiket unik • 5 Jan 2024–28 Jul 2026 • sumber utama EWS dan Geographic Risk karena memiliki wilayah domisili konsumen.</span></div>
+        <div class="source-box"><b>Walk-in</b><span>1.879 data • 2 Jan 2025–5 Agu 2026 • digunakan untuk analitik volume/isu, bukan dipaksakan ke Geographic Risk.</span></div>
+        <p class="muted">Data dibaca dari file CSV lokal sehingga dapat diperbarui dengan menambah data pengaduan baru.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>3. Tahapan Pengolahan Data</h3>
+      <div class="method-steps"><div><b>01</b><span>Cleaning dan standardisasi kolom tanggal, sumber, wilayah, masalah, dan PUJK.</span></div><div><b>02</b><span>Pengelompokan pengaduan berdasarkan bulan dan wilayah.</span></div><div><b>03</b><span>Pembentukan indikator Volume, Growth, Persistence, dan Trend.</span></div><div><b>04</b><span>Normalisasi komponen menjadi skor 0–100.</span></div><div><b>05</b><span>Penggabungan komponen menjadi Composite Risk Score.</span></div><div><b>06</b><span>Klasifikasi HIGH, WATCH, LOW dan penyusunan rekomendasi pendukung.</span></div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>4. Rumus Composite Risk Score</h3>
+        <div class="formula">Risk Score = 40% Volume + 30% Growth + 20% Persistence + 10% Trend</div>
+        <div class="method-list"><div><b>Volume (40%)</b><span>Total pengaduan pada 6 bulan terakhir dibandingkan antarwilayah. Skor relatif 0–100.</span></div><div><b>Growth (30%)</b><span>Total 3 bulan terbaru dibandingkan dengan total 3 bulan sebelumnya dalam window 6 bulan.</span></div><div><b>Persistence (20%)</b><span>Berapa dari 6 bulan terakhir yang memiliki pengaduan. Contoh 6/6 bulan = 100.</span></div><div><b>Trend (10%)</b><span>Arah pergerakan pengaduan selama 6 bulan terakhir. Skor relatif dibandingkan wilayah lain.</span></div></div>
+      </div>
+      <div class="card">
+        <h3>5. Klasifikasi Risiko</h3>
+        <div class="legend-big"><span class="high">HIGH ≥ 60</span><span class="watch">WATCH 30–59,9</span><span class="low">LOW &lt; 30</span></div>
+        <p><b>HIGH:</b> sinyal risiko relatif tinggi dan memerlukan validasi lebih lanjut.</p><p><b>WATCH:</b> terdapat sinyal yang perlu dipantau.</p><p><b>LOW:</b> sinyal relatif rendah dalam model saat ini.</p>
+        <div class="callout small"><b>Penting:</b> threshold ini masih merupakan threshold prototype empiris. Validasi/backtesting dengan data historis tambahan diperlukan sebelum digunakan sebagai dasar keputusan pengawasan formal.</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>6. Statistical Outlook — Apa Fungsinya?</h3>
+      <p>Outlook bukan bagian dari bobot Risk Score. Fungsinya hanya membantu melihat <b>arah statistik ke depan</b>. Untuk wilayah dengan data memadai, sistem menggunakan tren <b>log-linear pada hingga 12 bulan terakhir</b>. Jika data sangat sparse, sistem menggunakan rata-rata 3 bulan terakhir sebagai pendekatan sederhana.</p>
+      <p>Jika data terakhir adalah Juli 2026, maka M+1, M+2, M+3 berarti Agustus, September, dan Oktober 2026. Jika data tidak cukup untuk menghitung outlook secara bertanggung jawab, sistem menampilkan <b>“Tidak cukup data”</b>, bukan angka palsu atau tanda yang membingungkan.</p>
+    </div>
+    <div class="card">
+      <h3>7. Contoh Perhitungan</h3>
+      <p>Misalnya sebuah wilayah memperoleh Volume 85, Growth 60, Persistence 70, dan Trend 78.</p>
+      <div class="audit"><div><span>40% × 85</span><b>34,0</b></div><div><span>30% × 60</span><b>18,0</b></div><div><span>20% × 70</span><b>14,0</b></div><div><span>10% × 78</span><b>7,8</b></div><div class="total"><span>Risk Score</span><b>73,8</b></div></div>
+      <p class="muted">Contoh ini hanya untuk memahami mekanisme perhitungan; angka aktual wilayah mengikuti data yang sedang dipilih pada filter.</p>
+    </div>
+    <div class="card">
+      <h3>8. Keterbatasan & Rencana Validasi</h3>
+      <ul class="simple-list"><li>Risk Score adalah model prototype berbasis data relatif antarwilayah.</li><li>Perubahan jumlah data atau cakupan kanal dapat mengubah sinyal.</li><li>Threshold HIGH/WATCH/LOW perlu diuji menggunakan data historis.</li><li>Penambahan data APPK tahun-tahun sebelumnya akan membantu baseline dan pengujian pola musiman.</li><li>False alarm dan missed signal perlu dievaluasi melalui backtesting.</li><li>Hasil dashboard harus divalidasi oleh pengguna sebelum menjadi dasar tindakan.</li></ul>
+    </div>
+    <div class="card"><h3>9. Keterkaitan dengan Rumusan & Tujuan Makalah</h3><div class="research-map"><div><b>Rumusan 1</b><span>Early Warning → Risk Score → Confirmation untuk mendeteksi potensi peningkatan risiko.</span></div><div><b>Rumusan 2</b><span>Tren pengaduan → masalah dominan → prioritas edukasi/literasi.</span></div><div><b>Rumusan 3</b><span>Dashboard → informasi wilayah/isu/PUJK → Decision Support untuk edukasi, pengawasan, dan koordinasi.</span></div><div><b>Tujuan 1</b><span>Mengoptimalkan data pengaduan sebagai instrumen deteksi dini.</span></div><div><b>Tujuan 2</b><span>Menyusun konsep Early Warning Consumer Protection Dashboard.</span></div><div><b>Tujuan 3</b><span>Mendukung data-driven decision making.</span></div><div><b>Tujuan 4</b><span>Meningkatkan efektivitas edukasi berdasarkan tingkat risiko wilayah.</span></div></div></div>
+  </section>
+</main>
+
+<div id="modal" class="modal hidden"><div class="backdrop" id="modalBackdrop"></div><div class="modal-card"><button id="closeModal" class="close">×</button><div id="modalBody"></div></div></div>
+<script src="data/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
